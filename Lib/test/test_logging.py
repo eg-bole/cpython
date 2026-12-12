@@ -6447,6 +6447,8 @@ class LoggerTest(BaseTest, AssertErrorMessage):
         self.addCleanup(setattr, root.manager, "disable", old_disable)
         root.manager.disable = logging.ERROR
         self.assertIsNone(logger2._min_level)
+        self.assertIsNone(logger1._min_level)
+        self.assertIsNone(root._min_level)
         self.assertFalse(root.isEnabledFor(logging.ERROR))
         self.assertTrue(logger2.isEnabledFor(logging.CRITICAL))
 
